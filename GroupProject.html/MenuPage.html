@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* --- FULL BACKGROUND IMAGE --- */
+        .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('background.jpg'); /* CHANGE THIS */
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: -1;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 40px;
+            margin-bottom: 30px;
+        }
+
+        .menu-buttons button {
+            margin: 5px;
+            padding: 12px 22px;
+            cursor: pointer;
+            border: none;
+            background-color: #ff8c00;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 230px; /* Bigger menu cards */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .menu-item:hover {
+            transform: scale(1.07);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 170px; /* Bigger images */
+            object-fit: cover;
+        }
+        .menu-item h3 {
+            margin: 10px 0 5px 0;
+            font-size: 20px;
+        }
+        .menu-item p {
+            margin: 0 0 12px 0;
+            font-weight: bold;
+            color: #ff8c00;
+            font-size: 18px;
+        }
+
+        #menuItems p {
+            color: white;
+            font-size: 20px;
+        }
+
+        /* --- FULL A4 IMAGE MENU --- */
+        .a4-menu {
+            width: 210mm; /* A4 width */
+            height: 297mm; /* A4 height */
+            margin: 20px auto;
+            overflow: hidden;
+            display: none; /* hidden initially */
+        }
+        .a4-menu img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="bg"></div>
+    <div class="bg-overlay"></div>
+
+    <h1>Our Menu</h1>
+
+    <div class="menu-category">
+        <div class="menu-buttons" style="text-align:center;">
+            <button onclick="showA4('MachanzzSignature')">Machanzz Signature</button>
+            <button onclick="showA4('Thosai')">Thosai & Fried Rice</button>
+            <button onclick="showA4('drinks')">Drinks</button>
+            <button onclick="showItems('NewArrivals')">New arrivals</button>
+        </div>
+
+        <div class="menu-items" id="menuItems">
+            <p>Select a category to see items.</p>
+        </div>
+    </div>
+
+    <!-- Full A4 Image Menus -->
+    <div class="a4-menu" id="MachanzzSignature">
+        <img src="Main.png" alt="Machanzz Signature Menu">
+    </div>
+    <div class="a4-menu" id="Thosai">
+        <img src="thosai.png" alt="Thosai Menu">
+    </div>
+    <div class="a4-menu" id="drinks">
+        <img src="Drinks.png" alt="Drinks Menu">
+    </div>
+
+    <script>
+        const menu = {
+            NewArrivals: [
+                {name: "PudhuKottai Muttai Mass",  img: "new1.jpg"},
+                {name: "Prawn Thosai",  img: "new2.JPG"},
+                {name: "Pattaya Fried Rice",  img: "new3.jpg"},
+                {name: "Bread Omelete",  img: "new4.jpg"}
+            ]
+        };
+
+        function showItems(category) {
+            // Hide A4 menus
+            document.querySelectorAll('.a4-menu').forEach(el => el.style.display = 'none');
+
+            const itemsDiv = document.getElementById('menuItems');
+            itemsDiv.innerHTML = '';
+
+            if(menu[category] && menu[category].length > 0){
+                menu[category].forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'menu-item';
+                    div.innerHTML = `
+                        <img src="${item.img}" alt="${item.name || ''}">
+                        <h3>${item.name || ''}</h3>
+                        <p>${item.price || ''}</p>
+                    `;
+                    itemsDiv.appendChild(div);
+                });
+            } else {
+                itemsDiv.innerHTML = "<p>No items available.</p>";
+            }
+        }
+
+        function showA4(category) {
+            // Hide menu items
+            document.getElementById('menuItems').innerHTML = '<p>';
+
+            // Hide other A4 menus
+            document.querySelectorAll('.a4-menu').forEach(el => el.style.display = 'none');
+
+            // Show selected A4 menu
+            const menuDiv = document.getElementById(category);
+            if(menuDiv) menuDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
